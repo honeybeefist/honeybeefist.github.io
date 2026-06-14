@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>KIM MUSEONG</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f5f5f0;
+      color: #111;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 100vh;
+      width: 160px;
+      border-right: 2px solid #111;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background-color: #f5f5f0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 700;
+      color: #111;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: #0047FF;
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      margin-left: 160px;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      padding: 80px;
+      border-bottom: 2px solid #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    #hero h1 {
+      font-size: 96px;
+      font-weight: 900;
+      letter-spacing: -4px;
+      line-height: 0.9;
+    }
+
+    #hero .sub {
+      font-size: 18px;
+      color: #555;
+      margin-top: 24px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .accent {
+      color: #0047FF;
+    }
+
+    /* ABOUT */
+    #about {
+      padding: 80px;
+      border-bottom: 2px solid #111;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #0047FF;
+      margin-bottom: 48px;
+    }
+
+    #about .bio {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 700px;
+      margin-bottom: 64px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      border-top: 1px solid #111;
+      padding-top: 48px;
+    }
+
+    .stat-number {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      color: #0047FF;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      color: #555;
+    }
+
+    /* PROJECTS */
+    #projects {
+      padding: 80px;
+      border-bottom: 2px solid #111;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      margin-top: 0;
+      border: 2px solid #111;
+    }
+
+    .project-card {
+      padding: 40px;
+      border: 1px solid #111;
+      transition: background-color 0.2s;
+    }
+
+    .project-card:hover {
+      background-color: #0047FF;
+      color: #fff;
+    }
+
+    .project-card:hover .project-tag {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .project-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #0047FF;
+      margin-bottom: 16px;
+    }
+
+    .project-card:hover .project-tag {
+      color: rgba(255,255,255,0.7);
+    }
+
+    .project-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .project-card:hover .project-desc {
+      color: rgba(255,255,255,0.8);
+    }
+
+    .award {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid #111;
+      padding: 4px 10px;
+    }
+
+    .project-card:hover .award {
+      border-color: #fff;
+    }
+
+    /* CONTACT */
+    #contact {
+      padding: 80px;
+    }
+
+    #contact h2 {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      margin-bottom: 40px;
+    }
+
+    #contact a {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #111;
+      text-decoration: none;
+      border-bottom: 2px solid #111;
+      padding-bottom: 4px;
+      margin-right: 32px;
+    }
+
+    #contact a:hover {
+      color: #0047FF;
+      border-color: #0047FF;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">KMS</div>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- HERO -->
+    <section id="hero">
+      <h1>KIM<br>MU<span class="accent">SEONG</span></h1>
+      <p class="sub">Mechanical Engineering × Design × Robotics</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="section-label">About</p>
+      <p class="bio">
+        동국대학교 기계로봇에너지공학과 재학 중.<br>
+        공학과 디자인의 교차점에서<br>
+        소프트로보틱스와 웨어러블 기술을 탐구합니다.
+      </p>
+      <div class="stats">
+        <div>
+          <div class="stat-number">297</div>
+          <div class="stat-label">Days on Construction Site</div>
+        </div>
+        <div>
+          <div class="stat-number">24M</div>
+          <div class="stat-label">Revenue Generated (KRW)</div>
+        </div>
+        <div>
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Awards Won</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <p class="section-label">Projects</p>
+      <div class="project-grid">
+
+        <div class="project-card">
+          <div class="project-tag">3D Modeling · Engineering</div>
+          <div class="project-title">3D 국제 비즈니스 콘테스트</div>
+          <p class="project-desc">Fusion360을 활용한 제품 모델링. 국제 비즈니스 경쟁에서 기술적 완성도를 인정받음.</p>
+          <span class="award">🏆 도지사상</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">UX · Service Design</div>
+          <div class="project-title">GCS 상품개발 및 BM 공모전</div>
+          <p class="project-desc">서비스 기획부터 UI/UX 디자인, 실제 이커머스 사이트 구축까지 전 과정 주도.</p>
+          <span class="award">🏆 최우수상</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">Operations · Design</div>
+          <div class="project-title">서울국제불교박람회</div>
+          <p class="project-desc">TF팀 총무 및 전담 조교로 외부 PG사 계약, 사이트 UI/UX, 행사 운영 총괄. 매출 약 2,400만원 달성.</p>
+          <span class="award">매출 24,000,000원</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-tag">Editorial · Fashion</div>
+          <div class="project-title">패션 매거진 제작</div>
+          <p class="project-desc">동국대학교 중앙 패션 동아리 DIFF 홍보팀장으로 실물 패션 매거진 기획 및 제작 총괄.</p>
+          <span class="award">Print Magazine</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <p class="section-label">Contact</p>
+      <h2>Let's work<br>together.</h2>
+      <a href="mailto:your@email.com">Email</a>
+      <a href="https://github.com/honeybeefist" target="_blank">GitHub</a>
+    </section>
+
+  </div>
+
+</body>
+</html>
