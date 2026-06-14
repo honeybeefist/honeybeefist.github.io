@@ -1,331 +1,947 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>KIM MUSEONG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIM MOUSUNG</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      font-family: 'Arial', sans-serif;
-      background-color: #f5f5f0;
-      color: #111;
+    :root {
+      --black: #111111;
+      --white: #F5F5F0;
+      --blue: #0047FF;
+      --gray: #888888;
+      --border: 1px solid #111111;
     }
 
-    /* NAV */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      cursor: none;
+    }
+
+    /* ── CURSOR ── */
+    .cursor {
+      width: 12px;
+      height: 12px;
+      background: var(--blue);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease;
+    }
+
+    .cursor-follower {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--black);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.1s ease;
+    }
+
+    /* ── SIDE NAV ── */
     nav {
       position: fixed;
       left: 0;
       top: 0;
       height: 100vh;
-      width: 160px;
-      border-right: 2px solid #111;
-      padding: 40px 24px;
+      width: 48px;
+      border-right: var(--border);
       display: flex;
       flex-direction: column;
-      gap: 24px;
-      background-color: #f5f5f0;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
       z-index: 100;
+      background: var(--white);
     }
 
-    nav .logo {
-      font-size: 13px;
+    .nav-logo {
+      font-size: 10px;
       font-weight: 900;
       letter-spacing: 2px;
-      margin-bottom: 40px;
-    }
-
-    nav a {
-      text-decoration: none;
-      font-weight: 700;
-      color: #111;
-      font-size: 13px;
-      letter-spacing: 2px;
+      writing-mode: vertical-rl;
       text-transform: uppercase;
     }
 
-    nav a:hover {
-      color: #0047FF;
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
     }
 
-    /* MAIN CONTENT */
-    .content {
-      margin-left: 160px;
+    .nav-links a {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      writing-mode: vertical-rl;
+      transition: color 0.2s;
     }
 
-    /* HERO */
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-index {
+      font-size: 9px;
+      color: var(--gray);
+    }
+
+    /* ── LAYOUT ── */
+    .wrap {
+      margin-left: 48px;
+    }
+
+    section {
+      border-bottom: var(--border);
+    }
+
+    .section-tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 48px;
+    }
+
+    /* ── HERO ── */
     #hero {
       min-height: 100vh;
-      padding: 80px;
-      border-bottom: 2px solid #111;
+      padding: 32px 64px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .hero-top-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    .hero-name {
+      font-size: clamp(80px, 14vw, 200px);
+      font-weight: 900;
+      letter-spacing: -6px;
+      line-height: 0.85;
+      margin-top: auto;
+      padding-top: 40px;
+    }
+
+    .hero-name .blue {
+      color: var(--blue);
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 48px;
+    }
+
+    .hero-desc {
+      font-size: 13px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+
+    .hero-scroll {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-scroll::before {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gray);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      border-top: var(--border);
+      border-bottom: var(--border);
+      overflow: hidden;
+      padding: 12px 0;
+      background: var(--black);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .marquee-track span.accent {
+      color: var(--blue);
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── WHO AM ── */
+    #about {
+      padding: 80px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    #about .left h2 {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1.05;
+      margin-bottom: 32px;
+    }
+
+    #about .left h2 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    #about .left p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--gray);
+      margin-bottom: 16px;
+    }
+
+    #about .right {
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
     }
 
-    #hero h1 {
-      font-size: 96px;
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 16px 0;
+      border-top: var(--border);
+    }
+
+    .timeline-year {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 1px;
+    }
+
+    .timeline-content {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--black);
+    }
+
+    .timeline-content small {
+      display: block;
+      font-size: 11px;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+
+    /* ── STATS ── */
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-item {
+      padding: 48px 40px;
+      border-right: var(--border);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1;
+      color: var(--black);
+    }
+
+    .stat-num .unit {
+      color: var(--blue);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-top: 12px;
+    }
+
+    /* ── SELECTED WORK ── */
+    #work {
+      padding: 80px 64px;
+    }
+
+    #work h2 {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      line-height: 1;
+      margin-bottom: 64px;
+    }
+
+    #work h2 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+
+    .work-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 32px;
+      align-items: center;
+      padding: 28px 0;
+      border-top: var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .work-item:last-child {
+      border-bottom: var(--border);
+    }
+
+    .work-item:hover {
+      padding-left: 16px;
+    }
+
+    .work-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+
+    .work-info h3 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .work-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: var(--border);
+      padding: 3px 8px;
+      color: var(--gray);
+    }
+
+    .work-award {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--blue);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ── CAPABILITIES ── */
+    #capabilities {
+      padding: 80px 64px;
+    }
+
+    #capabilities h2 {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      margin-bottom: 64px;
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .cap-col {
+      padding: 0 40px 0 0;
+      border-right: var(--border);
+      margin-right: 40px;
+    }
+
+    .cap-col:last-child {
+      border-right: none;
+      margin-right: 0;
+    }
+
+    .cap-col h4 {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 24px;
+    }
+
+    .cap-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: var(--border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cap-level {
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+
+    /* ── BACKGROUND ── */
+    #background {
+      padding: 80px 64px;
+    }
+
+    #background h2 {
+      font-size: 64px;
+      font-weight: 900;
+      letter-spacing: -3px;
+      margin-bottom: 64px;
+    }
+
+    .bg-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bg-item {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      gap: 40px;
+      padding: 24px 0;
+      border-top: var(--border);
+    }
+
+    .bg-item:last-child {
+      border-bottom: var(--border);
+    }
+
+    .bg-year {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 1px;
+    }
+
+    .bg-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .bg-sub {
+      font-size: 12px;
+      color: var(--gray);
+      margin-top: 4px;
+    }
+
+    .bg-desc {
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 80px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+
+    #contact h2 {
+      font-size: 80px;
       font-weight: 900;
       letter-spacing: -4px;
       line-height: 0.9;
     }
 
-    #hero .sub {
-      font-size: 18px;
-      color: #555;
-      margin-top: 24px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
-    .accent {
-      color: #0047FF;
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-bottom: 24px;
+      border-bottom: var(--border);
     }
 
-    /* ABOUT */
-    #about {
-      padding: 80px;
-      border-bottom: 2px solid #111;
+    .contact-row:last-child {
+      border-bottom: none;
     }
 
-    .section-label {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #0047FF;
-      margin-bottom: 48px;
-    }
-
-    #about .bio {
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.4;
-      max-width: 700px;
-      margin-bottom: 64px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
-      border-top: 1px solid #111;
-      padding-top: 48px;
-    }
-
-    .stat-number {
-      font-size: 64px;
-      font-weight: 900;
-      letter-spacing: -2px;
-      color: #0047FF;
-    }
-
-    .stat-label {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 8px;
-      color: #555;
-    }
-
-    /* PROJECTS */
-    #projects {
-      padding: 80px;
-      border-bottom: 2px solid #111;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
-      margin-top: 0;
-      border: 2px solid #111;
-    }
-
-    .project-card {
-      padding: 40px;
-      border: 1px solid #111;
-      transition: background-color 0.2s;
-    }
-
-    .project-card:hover {
-      background-color: #0047FF;
-      color: #fff;
-    }
-
-    .project-card:hover .project-tag {
-      color: rgba(255,255,255,0.6);
-    }
-
-    .project-tag {
-      font-size: 11px;
+    .contact-label {
+      font-size: 9px;
       font-weight: 700;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #0047FF;
-      margin-bottom: 16px;
+      color: var(--gray);
     }
 
-    .project-card:hover .project-tag {
-      color: rgba(255,255,255,0.7);
-    }
-
-    .project-title {
-      font-size: 24px;
-      font-weight: 900;
-      margin-bottom: 12px;
-    }
-
-    .project-desc {
-      font-size: 14px;
-      line-height: 1.6;
-      color: #555;
-    }
-
-    .project-card:hover .project-desc {
-      color: rgba(255,255,255,0.8);
-    }
-
-    .award {
-      display: inline-block;
-      margin-top: 16px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border: 1px solid #111;
-      padding: 4px 10px;
-    }
-
-    .project-card:hover .award {
-      border-color: #fff;
-    }
-
-    /* CONTACT */
-    #contact {
-      padding: 80px;
-    }
-
-    #contact h2 {
-      font-size: 64px;
-      font-weight: 900;
-      letter-spacing: -2px;
-      margin-bottom: 40px;
-    }
-
-    #contact a {
-      display: inline-block;
+    .contact-val {
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #111;
+      color: var(--black);
       text-decoration: none;
-      border-bottom: 2px solid #111;
-      padding-bottom: 4px;
-      margin-right: 32px;
     }
 
-    #contact a:hover {
-      color: #0047FF;
-      border-color: #0047FF;
+    .contact-val:hover {
+      color: var(--blue);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 20px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-size: 10px;
+      color: var(--gray);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
 
+  <!-- CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
   <!-- NAV -->
   <nav>
-    <div class="logo">KMS</div>
-    <a href="#hero">Home</a>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <div class="nav-logo">KMS</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#capabilities">Skills</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-index">2025</div>
   </nav>
 
-  <!-- CONTENT -->
-  <div class="content">
+  <div class="wrap">
 
     <!-- HERO -->
     <section id="hero">
-      <h1>KIM<br>MU<span class="accent">SEONG</span></h1>
-      <p class="sub">Mechanical Engineering × Design × Robotics</p>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <p class="section-label">About</p>
-      <p class="bio">
-        동국대학교 기계로봇에너지공학과 재학 중.<br>
-        공학과 디자인의 교차점에서<br>
-        소프트로보틱스와 웨어러블 기술을 탐구합니다.
-      </p>
-      <div class="stats">
-        <div>
-          <div class="stat-number">297</div>
-          <div class="stat-label">Days on Construction Site</div>
-        </div>
-        <div>
-          <div class="stat-number">24M</div>
-          <div class="stat-label">Revenue Generated (KRW)</div>
-        </div>
-        <div>
-          <div class="stat-number">2+</div>
-          <div class="stat-label">Awards Won</div>
+      <div class="hero-top">
+        <span class="hero-top-label">Portfolio — Mechanical Engineering & Design</span>
+        <span class="hero-top-label">Seoul, KR</span>
+      </div>
+      <div>
+        <h1 class="hero-name">
+          KIM<br>MOU-<br><span class="blue">SUNG</span>
+        </h1>
+        <div class="hero-bottom">
+          <p class="hero-desc">
+            Soft Robotics · Wearable Tech · Fashion · Engineering
+          </p>
+          <span class="hero-scroll">Scroll</span>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects">
-      <p class="section-label">Projects</p>
-      <div class="project-grid">
+    <!-- MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>Soft Robotics</span>
+        <span class="accent">✦</span>
+        <span>Wearable Tech</span>
+        <span class="accent">✦</span>
+        <span>Fashion Engineering</span>
+        <span class="accent">✦</span>
+        <span>3D Modeling</span>
+        <span class="accent">✦</span>
+        <span>UX Design</span>
+        <span class="accent">✦</span>
+        <span>Editorial</span>
+        <span class="accent">✦</span>
+        <span>Event Operations</span>
+        <span class="accent">✦</span>
+        <span>Soft Robotics</span>
+        <span class="accent">✦</span>
+        <span>Wearable Tech</span>
+        <span class="accent">✦</span>
+        <span>Fashion Engineering</span>
+        <span class="accent">✦</span>
+        <span>3D Modeling</span>
+        <span class="accent">✦</span>
+        <span>UX Design</span>
+        <span class="accent">✦</span>
+        <span>Editorial</span>
+        <span class="accent">✦</span>
+        <span>Event Operations</span>
+        <span class="accent">✦</span>
+      </div>
+    </div>
 
-        <div class="project-card">
-          <div class="project-tag">3D Modeling · Engineering</div>
-          <div class="project-title">3D 국제 비즈니스 콘테스트</div>
-          <p class="project-desc">Fusion360을 활용한 제품 모델링. 국제 비즈니스 경쟁에서 기술적 완성도를 인정받음.</p>
-          <span class="award">🏆 도지사상</span>
+    <!-- ABOUT -->
+    <section id="about" class="fade-in">
+      <div class="left">
+        <p class="section-tag">001 — Who am.</p>
+        <h2>Engineer<br>who thinks<br>like a <em>Designer.</em></h2>
+        <p>동국대학교 기계로봇에너지공학과 재학 중. 공학과 디자인의 교차점에서 소프트로보틱스와 웨어러블 기술을 탐구합니다.</p>
+        <p>GCS 연계전공 조교로 행사 기획, 운영, 디자인 실무를 병행하며 엔지니어링 역량을 키우고 있습니다.</p>
+      </div>
+      <div class="right">
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-year">2019</span>
+            <div class="timeline-content">부경대학교 기계시스템공학과 입학<small>첫 번째 공학 커리어 시작</small></div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2020–21</span>
+            <div class="timeline-content">군 복무 — 운전병 및 분대장<small>여단장 모범운전병 표창</small></div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2022</span>
+            <div class="timeline-content">동국대학교 행정학과 편입</div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2023</span>
+            <div class="timeline-content">기계로봇에너지공학과 전과<small>GCS 연계전공 추가</small></div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2024</span>
+            <div class="timeline-content">GCS 연계전공 조교 시작<small>서울국제불교박람회 TF 총무</small></div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">2025</span>
+            <div class="timeline-content">AMSR Lab 연구실 진입 목표<small>소프트로보틱스 연구 시작</small></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="project-card">
-          <div class="project-tag">UX · Service Design</div>
-          <div class="project-title">GCS 상품개발 및 BM 공모전</div>
-          <p class="project-desc">서비스 기획부터 UI/UX 디자인, 실제 이커머스 사이트 구축까지 전 과정 주도.</p>
-          <span class="award">🏆 최우수상</span>
+    <!-- STATS -->
+    <section id="stats" class="fade-in">
+      <div class="stat-item">
+        <div class="stat-num">W<span class="unit">24M</span></div>
+        <div class="stat-label">Revenue Generated</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">297</div>
+        <div class="stat-label">Days on Site</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Major Awards</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6<span class="unit">+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work" class="fade-in">
+      <p class="section-tag">002 — Selected Work.</p>
+      <h2>SELECTED<br><em>WORK.</em></h2>
+      <div class="work-list">
+        <div class="work-item">
+          <span class="work-num">01</span>
+          <div class="work-info">
+            <h3>서울국제불교박람회</h3>
+            <div class="work-tags">
+              <span class="tag">Operations</span>
+              <span class="tag">UX Design</span>
+              <span class="tag">E-Commerce</span>
+            </div>
+          </div>
+          <span class="work-award">₩24,000,000 매출</span>
         </div>
-
-        <div class="project-card">
-          <div class="project-tag">Operations · Design</div>
-          <div class="project-title">서울국제불교박람회</div>
-          <p class="project-desc">TF팀 총무 및 전담 조교로 외부 PG사 계약, 사이트 UI/UX, 행사 운영 총괄. 매출 약 2,400만원 달성.</p>
-          <span class="award">매출 24,000,000원</span>
+        <div class="work-item">
+          <span class="work-num">02</span>
+          <div class="work-info">
+            <h3>GCS 비즈콘 최우수상</h3>
+            <div class="work-tags">
+              <span class="tag">UX Design</span>
+              <span class="tag">Service Design</span>
+              <span class="tag">Business Model</span>
+            </div>
+          </div>
+          <span class="work-award">최우수상</span>
         </div>
-
-        <div class="project-card">
-          <div class="project-tag">Editorial · Fashion</div>
-          <div class="project-title">패션 매거진 제작</div>
-          <p class="project-desc">동국대학교 중앙 패션 동아리 DIFF 홍보팀장으로 실물 패션 매거진 기획 및 제작 총괄.</p>
-          <span class="award">Print Magazine</span>
+        <div class="work-item">
+          <span class="work-num">03</span>
+          <div class="work-info">
+            <h3>3D 국제 비즈콘 도지사상</h3>
+            <div class="work-tags">
+              <span class="tag">3D Modeling</span>
+              <span class="tag">Fusion360</span>
+              <span class="tag">Engineering</span>
+            </div>
+          </div>
+          <span class="work-award">도지사상</span>
         </div>
+        <div class="work-item">
+          <span class="work-num">04</span>
+          <div class="work-info">
+            <h3>패션 매거진 제작</h3>
+            <div class="work-tags">
+              <span class="tag">Editorial</span>
+              <span class="tag">Print Design</span>
+              <span class="tag">Fashion</span>
+            </div>
+          </div>
+          <span class="work-award">DIFF 홍보팀장</span>
+        </div>
+        <div class="work-item">
+          <span class="work-num">05</span>
+          <div class="work-info">
+            <h3>SDGs RCE 국제 공모전</h3>
+            <div class="work-tags">
+              <span class="tag">Research</span>
+              <span class="tag">Presentation</span>
+              <span class="tag">International</span>
+            </div>
+          </div>
+          <span class="work-award">은상 · 말레이시아 해외탐방</span>
+        </div>
+      </div>
+    </section>
 
+    <!-- CAPABILITIES -->
+    <section id="capabilities" class="fade-in">
+      <p class="section-tag">003 — Capabilities.</p>
+      <h2>CAPABILITIES.</h2>
+      <div class="cap-grid">
+        <div class="cap-col">
+          <h4>Engineering</h4>
+          <div class="cap-item"><span>3D Modeling / CAD</span><span class="cap-level">Fusion360, SolidWorks</span></div>
+          <div class="cap-item"><span>Mechanical Design</span><span class="cap-level">Intermediate</span></div>
+          <div class="cap-item"><span>Arduino / C++</span><span class="cap-level">Intermediate</span></div>
+          <div class="cap-item"><span>Robot Kinematics</span><span class="cap-level">Learning</span></div>
+          <div class="cap-item"><span>Soft Robotics</span><span class="cap-level">Learning</span></div>
+        </div>
+        <div class="cap-col">
+          <h4>Design & Creative</h4>
+          <div class="cap-item"><span>Figma / UX</span><span class="cap-level">Advanced</span></div>
+          <div class="cap-item"><span>Fashion Sensibility</span><span class="cap-level">Advanced</span></div>
+          <div class="cap-item"><span>Editorial Design</span><span class="cap-level">Advanced</span></div>
+          <div class="cap-item"><span>Visual Identity</span><span class="cap-level">Intermediate</span></div>
+        </div>
+        <div class="cap-col">
+          <h4>Operations & Etc</h4>
+          <div class="cap-item"><span>Admin & Coordination</span><span class="cap-level">Advanced</span></div>
+          <div class="cap-item"><span>Budget Management</span><span class="cap-level">Intermediate</span></div>
+          <div class="cap-item"><span>Team Leadership</span><span class="cap-level">Advanced</span></div>
+          <div class="cap-item"><span>Web Development</span><span class="cap-level">Learning</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="background" class="fade-in">
+      <p class="section-tag">004 — Background.</p>
+      <h2>BACKGROUND.</h2>
+      <div class="bg-list">
+        <div class="bg-item">
+          <span class="bg-year">2023–</span>
+          <div>
+            <div class="bg-title">GCS 연계전공 조교</div>
+            <div class="bg-sub">동국대학교</div>
+          </div>
+          <div class="bg-desc">행사 기획, 총무, 디자인 제작, 외부 협업, 예산 관리까지 전방위 실무 담당</div>
+        </div>
+        <div class="bg-item">
+          <span class="bg-year">2025</span>
+          <div>
+            <div class="bg-title">서울국제불교박람회 TF 총무</div>
+            <div class="bg-sub">동국대학교</div>
+          </div>
+          <div class="bg-desc">외부 PG사 계약, 사이트 UI/UX 설계, 법률 담당, 매출 약 2,400만원 달성</div>
+        </div>
+        <div class="bg-item">
+          <span class="bg-year">2025</span>
+          <div>
+            <div class="bg-title">중구청 패션지원센터 서포터즈 1기</div>
+            <div class="bg-sub">서울 중구청</div>
+          </div>
+          <div class="bg-desc">홍보모델 및 서포터즈 활동</div>
+        </div>
+        <div class="bg-item">
+          <span class="bg-year">2020–21</span>
+          <div>
+            <div class="bg-title">군 복무 — 운전병 · 분대장</div>
+            <div class="bg-sub">대한민국 육군</div>
+          </div>
+          <div class="bg-desc">11개월 분대장, 여단장 모범운전병 표창</div>
+        </div>
+        <div class="bg-item">
+          <span class="bg-year">2019</span>
+          <div>
+            <div class="bg-title">부경대학교 기계시스템공학과</div>
+            <div class="bg-sub">부경대학교</div>
+          </div>
+          <div class="bg-desc">공학 커리어의 출발점</div>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact">
-      <p class="section-label">Contact</p>
-      <h2>Let's work<br>together.</h2>
-      <a href="mailto:your@email.com">Email</a>
-      <a href="https://github.com/honeybeefist" target="_blank">GitHub</a>
+    <section id="contact" class="fade-in">
+      <h2>Let's<br>work<br>together.</h2>
+      <div class="contact-info">
+        <p class="section-tag">005 — Contact.</p>
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <a class="contact-val" href="mailto:kms228229@gmail.com">kms228229@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">GitHub</span>
+          <a class="contact-val" href="https://github.com/honeybeefist" target="_blank">github.com/honeybeefist</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">Location</span>
+          <span class="contact-val">Seoul, South Korea</span>
+        </div>
+      </div>
     </section>
 
+    <!-- FOOTER -->
+    <footer>
+      <p>Kim Mousung © 2025</p>
+      <p>Mechanical Engineering × Design</p>
+    </footer>
+
   </div>
+
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    let mx = 0, my = 0, fx = 0, fy = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      cursor.style.left = mx - 6 + 'px';
+      cursor.style.top = my - 6 + 'px';
+    });
+
+    function animateFollower() {
+      fx += (mx - fx) * 0.12;
+      fy += (my - fy) * 0.12;
+      follower.style.left = fx - 18 + 'px';
+      follower.style.top = fy - 18 + 'px';
+      requestAnimationFrame(animateFollower);
+    }
+    animateFollower();
+
+    // FADE IN ON SCROLL
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
 
 </body>
 </html>
